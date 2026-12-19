@@ -1,0 +1,33 @@
+# ── Secrets & local config ─────────────────────────────────────────
+# Never commit a real engagement config: it names assets and may hold creds.
+config.yaml
+*.local.yaml
+.env
+
+# ── Scan output ────────────────────────────────────────────────────
+reports/
+examples/e2e-reports/
+*.jsonl
+
+# ── Python ─────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ── OS / editor ────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

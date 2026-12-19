@@ -1,0 +1,75 @@
+# Sentinel configuration — copy to config.yaml and edit.
+#
+# Sentinel refuses to send a single request to any target that is not
+# listed here AND marked verified. This is the legal and safety boundary
+# of the tool. Do not add assets you do not own or have written
+# authorization to test.
+
+engagement:
+  name: "Internal quarterly scan"
+  # Free-text reference to your authorization (ticket, signed scope doc, etc.)
+  authorization_ref: "SEC-1234 / signed RoE 2026-01-15"
+  operator: "security-team@example.com"
+
+# ── Authorized assets ──────────────────────────────────────────────
+# Each asset must be verified (see: sentinel verify) before scanning.
+assets:
+  - name: "corp-staging"
+    # Hostnames and/or CIDR ranges you own. Wildcards allowed for subdomains.
+    hosts:
+      - "staging.example.com"
+      - "*.staging.example.com"
+    cidrs:
+      - "10.20.0.0/24"
+    # Ownership proof method: dns-txt | file | manual
+    ownership:
+      method: dns-txt
+      token: "sentinel-verify=PASTE-GENERATED-TOKEN"
+    # Environment hint — gates destructive checks.
+    environment: staging   # production | staging | lab
+
+# ── Scanning behavior ──────────────────────────────────────────────
+scan:
+  # URL scheme used to build targets from asset hosts (https recommended).
+  # Use http only for a local lab/demo over plaintext.
+  scheme: https
+  # Requests per second per host. Keep low for production.
+  rate_limit_rps: 5
+  max_concurrency: 8
+  request_timeout_s: 15
+  user_agent: "Sentinel/0.1 (authorized defensive scan; +authorization_ref)"
+  # Destructive active checks are NEVER run against production, and only
+  # run anywhere when explicitly enabled here.
+  allow_destructive: false
+
+# ── Checks to run (true = enabled) ─────────────────────────────────
+checks:
+  passive:
+    tls: true
+    security_headers: true
+    cookies: true
+    dependencies: true
+  active:
+    sqli: true
+    xss: true
+    csrf: true
+    ssrf: true
+    auth: true
+
+# ── Authentication (for testing YOUR OWN login flows) ──────────────
+# Credentials you control, for the app you own. Never real user creds.
+auth:
+  enabled: false
+  login_url: "https://staging.example.com/login"
+  method: form           # form | basic | bearer
+  # Prefer environment variables over inline secrets:
+  #   username_env: SENTINEL_USER
+  #   password_env: SENTINEL_PASS
+  username_env: SENTINEL_USER
+  password_env: SENTINEL_PASS
+
+# ── Reporting ──────────────────────────────────────────────────────
+reporting:
+  output_dir: "./reports"
+  formats: [json, html]
+  min_severity: info   # info | low | medium | high | critical

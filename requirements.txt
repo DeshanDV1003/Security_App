@@ -1,0 +1,21 @@
+# Core HTTP + parsing
+httpx>=0.27          # scope-enforced async/sync HTTP client
+beautifulsoup4>=4.12 # HTML parsing for the crawler
+lxml>=5.0            # fast parser backend for bs4
+
+# Config + data
+pyyaml>=6.0          # config / asset-registry files
+pydantic>=2.6        # validated models
+
+# TLS / certificate inspection (passive check)
+cryptography>=42.0
+
+# CLI + output
+click>=8.1           # command-line interface
+rich>=13.7           # pretty terminal reports
+
+# Dependency-CVE lookups (offline-friendly; pluggable source)
+packaging>=24.0
+
+# Testing
+pytest>=8.0
